@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trebour Notes — Small towns, old gear, and wherever the road goes next.</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        parchment: '#f4f1ea',
+                        paper: '#fdfbf7',
+                        charcoal: '#2c2f2d',
+                        forest: '#355245',
+                        'forest-dark': '#263c32',
+                        slateaccent: '#4a6070',
+                        borderwarm: '#dcd6c8',
+                    },
+                    fontFamily: {
+                        serif: ['Georgia', 'Cambria', '"Times New Roman"', 'Times', 'serif'],
+                        sans: ['"Helvetica Neue"', 'Helvetica', 'Arial', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Subtle 2014 paper texture background */
+        body {
+            background-color: #f4f1ea;
+            background-image: radial-gradient(#e5dfd3 0.75px, transparent 0.75px);
+            background-size: 24px 24px;
+            color: #2c2f2d;
+        }
+        .blog-shadow {
+            box-shadow: 0 2px 6px rgba(44, 47, 45, 0.06);
+        }
+        .nav-active {
+            background-color: #fdfbf7;
+            color: #355245;
+            border-bottom: 2px solid #fdfbf7;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col">
+
+    <!-- Top Wrapper / Container -->
+    <div class="w-full max-w-5xl mx-auto px-3 sm:px-6 py-4 sm:py-8 flex-grow">
+
+        <!-- Header Banner (Classic 2014 Blog Style) -->
+        <header class="bg-paper border border-borderwarm rounded-t-md blog-shadow overflow-hidden">
+            <div class="bg-forest text-parchment px-6 py-8 sm:py-10 border-b-4 border-slateaccent relative">
+                <!-- Subtle SVG topographic/mountain accent in background -->
+                <svg class="absolute right-0 bottom-0 h-32 w-64 text-white opacity-5 pointer-events-none" viewBox="0 0 200 100" fill="currentColor">
+                    <path d="M0,100 L40,55 L75,78 L120,30 L165,68 L200,45 L200,100 Z"></path>
+                </svg>
+                <div class="relative z-10">
+                    <h1 class="font-serif text-3xl sm:text-4xl font-bold tracking-tight">
+                        <a href="#home" onclick="switchView('home'); return false;" class="hover:underline decoration-parchment/50 underline-offset-4">
+                            Trebour Notes
+                        </a>
+                    </h1>
+                    <p class="font-serif italic text-parchment/85 text-sm sm:text-base mt-2">
+                        Small towns, old gear, and wherever the road goes next.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Simple Top Navigation Bar -->
+            <nav class="bg-[#eae4d6] border-b border-borderwarm px-3 sm:px-6 flex flex-wrap items-center gap-1 pt-2" aria-label="Primary Navigation">
+                <button id="nav-home" onclick="switchView('home')" class="nav-btn nav-active px-4 py-2 text-sm rounded-t transition-colors">
+                    Home
+                </button>
+                <button id="nav-about" onclick="switchView('about')" class="nav-btn text-charcoal/80 hover:text-forest hover:bg-paper/60 px-4 py-2 text-sm rounded-t transition-colors">
+                    About
+                </button>
+                <button id="nav-gear" onclick="switchView('gear')" class="nav-btn text-charcoal/80 hover:text-forest hover:bg-paper/60 px-4 py-2 text-sm rounded-t transition-colors">
+                    Gear List
+                </button>
+                <button id="nav-archive" onclick="switchView('archive')" class="nav-btn text-charcoal/80 hover:text-forest hover:bg-paper/60 px-4 py-2 text-sm rounded-t transition-colors">
+                    Archive
+                </button>
+            </nav>
+        </header>
+
+        <!-- Main Two-Column Layout -->
+        <div class="bg-paper border-x border-b border-borderwarm rounded-b-md blog-shadow p-4 sm:p-6 md:p-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+
+                <!-- LEFT COLUMN: Main Content Area -->
+                <main class="lg:col-span-8 min-w-0">
+
+                    <!-- Active Filter Banner (Hidden by default) -->
+                    <div id="filter-banner" class="hidden mb-6 bg-[#edf2ef] border border-forest/30 rounded px-4 py-2.5 flex items-center justify-between text-sm text-forest-dark">
+                        <span id="filter-text">Showing filtered posts</span>
+                        <button onclick="clearFilter()" class="text-xs font-semibold underline hover:text-charcoal ml-3">
+                            Clear filter &times;
+                        </button>
+                    </div>
+
+                    <!-- VIEW: HOME (Blog Feed) -->
+                    <div id="view-home" class="space-y-10">
+                        <!-- Posts injected by JS -->
+                    </div>
+
+                    <!-- VIEW: ABOUT -->
+                    <section id="view-about" class="hidden space-y-6">
+                        <header class="border-b border-borderwarm pb-3">
+                            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-charcoal">About Jon C. Trebour</h2>
+                            <p class="text-xs text-slateaccent uppercase tracking-wider mt-1">Updated December 20, 2014</p>
+                        </header>
+
+                        <div class="flex flex-col sm:flex-row gap-5 items-start">
+                            <div class="w-32 h-32 shrink-0 rounded border-2 border-borderwarm overflow-hidden bg-[#e5dfd3] flex items-center justify-center">
+                                <img src="Jon_Profile.jpeg" alt="Jon C. Trebour" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                <div class="hidden w-full h-full flex-col items-center justify-center bg-slateaccent text-parchment font-serif">
+                                    <span class="text-3xl font-bold">JCT</span>
+                                    <span class="text-[10px] uppercase tracking-wider mt-1 opacity-80">Dec 2014</span>
+                                </div>
+                            </div>
+                            <div class="text-sm sm:text-base leading-relaxed space-y-3 text-charcoal/90">
+                                <p>
+                                    Hey, I’m Jon. I started this little corner of the internet earlier this year to keep track of a few things—mostly trips I want to take, old camping gear that still works well enough not to replace, and whatever happens to be on my mind.
+                                </p>
+                                <p>
+                                    Up until the end of October 2014, I worked as a Transfer Clerk at <strong>Middleton Avionics</strong> (Flight &amp; Aerospace Systems). Handing in my badge (ID #MA-84920) after all those years felt strange, mostly because you get used to the same parking spot and the same breakroom coffee. Right now I’m between chapters, figuring out what’s next.
+                                </p>
+                                <p>
+                                    As of <strong>December 20, 2014</strong>, I’m packing up the truck for a few quiet winter nights at <strong>Roan Mountain Campsite</strong> in East Tennessee. No signal, cold air, and a good excuse to leave the phone in the glovebox.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Work ID Reference Box (In-universe touch) -->
+                        <div class="mt-6 bg-[#f7f4ed] border border-borderwarm rounded p-4">
+                            <h3 class="font-serif text-base font-bold text-charcoal mb-2">Former Work Record (Archived)</h3>
+                            <p class="text-xs text-charcoal/75 mb-3">
+                                Pulled this off the desk before dropping off the lanyard in October.
+                            </p>
+                            <div class="max-w-md rounded border border-borderwarm overflow-hidden bg-white p-2">
+                                <img src="Jon_Work_ID.jpeg" alt="Middleton Avionics ID Badge MA-84920" class="w-full h-auto rounded-sm" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                                <div class="hidden p-3 bg-slateaccent/10 rounded-sm text-xs font-mono text-charcoal space-y-1">
+                                    <div class="font-bold text-slateaccent">MIDDLETON AVIONICS — FLIGHT &amp; AEROSPACE SYSTEMS</div>
+                                    <div>NAME: JON C. TREBOUR</div>
+                                    <div>TITLE: TRANSFER CLERK</div>
+                                    <div>ID NO: MA-84920 &bull; EXPIRES: 10/2014</div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- VIEW: GEAR LIST -->
+                    <section id="view-gear" class="hidden space-y-6">
+                        <header class="border-b border-borderwarm pb-3">
+                            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-charcoal">Roan Mountain Gear List</h2>
+                            <p class="text-xs text-slateaccent uppercase tracking-wider mt-1">Winter Camping Checklist — As of Dec 20, 2014</p>
+                        </header>
+                        <p class="text-sm leading-relaxed text-charcoal/90">
+                            Temperatures up near Roan Mountain in late December are no joke. Keeping it simple, reliable, and heavy enough to handle the cold. Check items off as they go into the truck bed:
+                        </p>
+
+                        <div class="bg-[#f9f7f2] border border-borderwarm rounded p-4 sm:p-5">
+                            <div class="flex items-center justify-between border-b border-borderwarm pb-2 mb-4">
+                                <h3 class="font-serif font-bold text-forest">Packing Progress</h3>
+                                <span id="gear-progress" class="text-xs font-mono bg-[#eae4d6] px-2.5 py-1 rounded text-charcoal">0 / 10 packed</span>
+                            </div>
+                            <ul id="gear-checklist" class="space-y-2.5 text-sm">
+                                <!-- Populated via JS -->
+                            </ul>
+                        </div>
+                        <p class="text-xs italic text-charcoal/65">
+                            * Note: Still need to double-check the extra firewood bundle before leaving town.
+                        </p>
+                    </section>
+
+                    <!-- VIEW: ARCHIVE -->
+                    <section id="view-archive" class="hidden space-y-6">
+                        <header class="border-b border-borderwarm pb-3">
+                            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-charcoal">Blog Archive (2014)</h2>
+                            <p class="text-xs text-slateaccent uppercase tracking-wider mt-1">All entries through December 20, 2014</p>
+                        </header>
+                        <div id="archive-list" class="space-y-4">
+                            <!-- Populated via JS -->
+                        </div>
+                    </section>
+
+                </main>
+
+                <!-- RIGHT COLUMN: Sidebar -->
+                <aside class="lg:col-span-4 space-y-6">
+
+                    <!-- About Me Widget -->
+                    <div class="bg-[#f9f7f2] border border-borderwarm rounded p-4">
+                        <h3 class="font-serif text-base font-bold text-forest border-b border-borderwarm pb-1.5 mb-3">
+                            About Me
+                        </h3>
+                        <div class="flex flex-col items-center text-center">
+                            <div class="w-24 h-24 rounded-full border-2 border-forest/40 overflow-hidden mb-3 bg-[#e5dfd3] flex items-center justify-center shadow-sm">
+                                <img src="Jon_Profile.jpeg" alt="Jon C. Trebour" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                <div class="hidden w-full h-full flex-col items-center justify-center bg-slateaccent text-parchment font-serif">
+                                    <span class="text-xl font-bold">JCT</span>
+                                </div>
+                            </div>
+                            <p class="text-xs leading-relaxed text-charcoal/90 text-left">
+                                <strong>Jon C. Trebour.</strong> Former Transfer Clerk at Middleton Avionics. Currently between chapters, drinking too much coffee, and getting ready to spend a few cold nights at Roan Mountain Campsite in Tennessee.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Status Box Widget -->
+                    <div class="bg-[#edf2ef] border border-forest/30 rounded p-4">
+                        <h3 class="font-serif text-sm font-bold text-forest uppercase tracking-wider flex items-center gap-1.5 mb-2">
+                            <span class="inline-block w-2 h-2 rounded-full bg-forest"></span>
+                            Current Status
+                        </h3>
+                        <p class="text-xs leading-relaxed text-charcoal">
+                            <strong>Last updated: Dec 20, 2014</strong><br>
+                            Packing the truck for Roan Mountain, TN.
+                        </p>
+                    </div>
+
+                    <!-- Archive (2014) Widget -->
+                    <div class="bg-[#f9f7f2] border border-borderwarm rounded p-4">
+                        <h3 class="font-serif text-base font-bold text-forest border-b border-borderwarm pb-1.5 mb-3">
+                            Archive (2014)
+                        </h3>
+                        <ul class="space-y-1.5 text-sm">
+                            <li>
+                                <button onclick="filterByMonth('December 2014')" class="w-full text-left flex justify-between items-center text-slateaccent hover:text-forest hover:underline py-0.5">
+                                    <span>December 2014</span>
+                                    <span class="text-xs text-charcoal/60">(1)</span>
+                                </button>
+                            </li>
+                            <li>
+                                <button onclick="filterByMonth('November 2014')" class="w-full text-left flex justify-between items-center text-slateaccent hover:text-forest hover:underline py-0.5">
+                                    <span>November 2014</span>
+                                    <span class="text-xs text-charcoal/60">(1)</span>
+                                </button>
+                            </li>
+                            <li>
+                                <button onclick="filterByMonth('October 2014')" class="w-full text-left flex justify-between items-center text-slateaccent hover:text-forest hover:underline py-0.5">
+                                    <span>October 2014</span>
+                                    <span class="text-xs text-charcoal/60">(1)</span>
+                                </button>
+                            </li>
+                            <li>
+                                <button onclick="filterByMonth('September 2014')" class="w-full text-left flex justify-between items-center text-slateaccent hover:text-forest hover:underline py-0.5">
+                                    <span>September 2014</span>
+                                    <span class="text-xs text-charcoal/60">(1)</span>
+                                </button>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Categories Widget -->
+                    <div class="bg-[#f9f7f2] border border-borderwarm rounded p-4">
+                        <h3 class="font-serif text-base font-bold text-forest border-b border-borderwarm pb-1.5 mb-3">
+                            Categories
+                        </h3>
+                        <div class="flex flex-wrap gap-2">
+                            <button onclick="filterByCategory('Camping')" class="px-2.5 py-1 text-xs rounded bg-[#eae4d6] text-charcoal hover:bg-forest hover:text-parchment transition-colors border border-borderwarm">
+                                Camping
+                            </button>
+                            <button onclick="filterByCategory('Work & Life')" class="px-2.5 py-1 text-xs rounded bg-[#eae4d6] text-charcoal hover:bg-forest hover:text-parchment transition-colors border border-borderwarm">
+                                Work &amp; Life
+                            </button>
+                            <button onclick="filterByCategory('Gear')" class="px-2.5 py-1 text-xs rounded bg-[#eae4d6] text-charcoal hover:bg-forest hover:text-parchment transition-colors border border-borderwarm">
+                                Gear
+                            </button>
+                            <button onclick="filterByCategory('Small Town')" class="px-2.5 py-1 text-xs rounded bg-[#eae4d6] text-charcoal hover:bg-forest hover:text-parchment transition-colors border border-borderwarm">
+                                Small Town
+                            </button>
+                        </div>
+                    </div>
+
+                </aside>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="mt-6 text-center text-xs text-charcoal/70 pb-4">
+            <p>&copy; 2014 Jon C. Trebour &bull; <em>Trebour Notes</em> &bull; Powered by coffee &amp; old HTML.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Strictly capped at 12/20/2014
+        const blogPosts = [
+            {
+                id: 'post-roan',
+                title: 'Heading Out to Roan Mountain',
+                date: 'December 20, 2014',
+                month: 'December 2014',
+                category: 'Camping',
+                content: [
+                    "Truck is mostly packed and the winter forecast for Carter County looks cold enough to keep the crowds away. Lows are supposed to dip well into the twenties up near Roan Mountain Campsite, which sounds about right for late December. I spent half the morning digging out my old flannel, a couple pairs of thick wool socks, and the 20°F sleeping bag that’s been sitting in the closet since last autumn.",
+                    "I’m throwing the beat-up camp stove in the back along with a jar of instant coffee and the cast-iron skillet. Nothing fancy—just enough to keep warm and make something hot after the sun drops behind the ridge.",
+                    "Mostly I’m just looking forward to a few quiet days in the trees with no cell service to clear my head before the holidays wrap up. I’ll update this page once I’m back down off the mountain."
+                ],
+                comments: [
+                    {
+                        author: 'Mike D.',
+                        date: 'Dec 20, 2014 at 9:14 AM',
+                        text: 'Safe trip, Jon! Grab an extra bundle of firewood on your way up—that wind off the balds cuts right through you.'
+                    },
+                    {
+                        author: 'Sarah T.',
+                        date: 'Dec 20, 2014 at 10:42 AM',
+                        text: 'Hope you get some good quiet time out there. Check in once you have bars again!'
+                    }
+                ]
+            },
+            {
+                id: 'post-tuesday',
+                title: 'What to Do With a Free Tuesday',
+                date: 'November 18, 2014',
+                month: 'November 2014',
+                category: 'Small Town',
+                content: [
+                    "It’s been a few weeks since I stopped setting a 5:30 AM alarm, and mornings still feel a little strange. No rush to beat traffic, no clipboard waiting on the desk. This morning I actually walked downtown past the brick storefronts while the sidewalks were still damp from last night’s fog.",
+                    "Stopped into the diner for two refills of coffee and sat near the window with my notebook. When you spend years on a fixed schedule, you forget how quiet a regular Tuesday morning is.",
+                    "Came home and finally spread out the maps on the kitchen table. Been thinking seriously about heading up into the Appalachian hills before the year ends."
+                ],
+                comments: []
+            },
+            {
+                id: 'post-badge',
+                title: 'Turning in the Badge',
+                date: 'October 31, 2014',
+                month: 'October 2014',
+                category: 'Work & Life',
+                content: [
+                    "Official last day at Middleton Avionics (Flight & Aerospace Systems). My security badge—ID MA-84920, exp. 10/2014—is officially expired, and I dropped the lanyard in the security tray on my way out the side door.",
+                    "No big drama or goodbye cake. Just weird to hand back the plastic card after working as a Transfer Clerk for so long and doing the same routine week in and week out. The guy at the desk barely looked up, signed the slip, and nodded.",
+                    "Drove home with the windows cracked even though it was chilly out. Looking forward to whatever comes next, even if I don’t quite know what that is yet."
+                ],
+                comments: []
+            },
+            {
+                id: 'post-maps',
+                title: 'Rain, Coffee, and Old Maps',
+                date: 'September 12, 2014',
+                month: 'September 2014',
+                category: 'Gear',
+                content: [
+                    "Rainy afternoon, good excuse to stay inside and sort through the camping bin. Half my stuff looks like it’s survived a decade of minor disasters—had to spend twenty minutes with a pair of pliers fixing a frayed zipper on my main backpack.",
+                    "Pulled out the old paper road atlas from under the front seat and traced the route up to Roan Mountain in East Tennessee. There’s something nice about using paper instead of staring at a glowing screen. Circled a couple of state roads that look like they’d make for a solid drive once the leaves start turning.",
+                    "Brewed a second pot of coffee around three. Starting to think a winter trip is overdue."
+                ],
+                comments: []
+            }
+        ];
+
+        const gearItems = [
+            { name: 'Tent (3-season w/ rainfly & stakes)', packed: true },
+            { name: '20°F Sleeping Bag', packed: true },
+            { name: 'Sleeping Pad (insulated foam)', packed: true },
+            { name: 'Camp Stove & Fuel canisters', packed: false },
+            { name: 'Wool Socks (3 pairs)', packed: true },
+            { name: 'Flannel & Insulated Jacket', packed: true },
+            { name: 'Cast-Iron Skillet', packed: false },
+            { name: 'Headlamp & extra batteries', packed: true },
+            { name: 'Paper Map (East TN / Roan Mountain)', packed: true },
+            { name: 'Thermos (for instant coffee)', packed: false }
+        ];
+
+        let currentFilter = null; // { type: 'month' | 'category', value: string }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function renderPosts() {
+            const container = document.getElementById('view-home');
+            const filterBanner = document.getElementById('filter-banner');
+            const filterText = document.getElementById('filter-text');
+
+            let filtered = blogPosts;
+            if (currentFilter) {
+                filterBanner.classList.remove('hidden');
+                if (currentFilter.type === 'month') {
+                    filtered = blogPosts.filter(p => p.month === currentFilter.value);
+                    filterText.innerHTML = `Showing archive: <strong>${escapeHtml(currentFilter.value)}</strong>`;
+                } else {
+                    filtered = blogPosts.filter(p => p.category === currentFilter.value);
+                    filterText.innerHTML = `Showing category: <strong>${escapeHtml(currentFilter.value)}</strong>`;
+                }
+            } else {
+                filterBanner.classList.add('hidden');
+            }
+
+            if (filtered.length === 0) {
+                container.innerHTML = `<p class="text-sm text-charcoal/70 italic">No posts found for this filter.</p>`;
+                return;
+            }
+
+            container.innerHTML = filtered.map(post => {
+                const paragraphs = post.content.map(p => `<p class="mb-3 leading-relaxed text-charcoal/90">${escapeHtml(p)}</p>`).join('');
+                const commentsHtml = post.comments.map(c => `
+                    <div class="bg-[#f4f1ea] border border-borderwarm rounded p-3 text-sm">
+                        <div class="flex flex-wrap items-center justify-between gap-1 mb-1">
+                            <span class="font-bold text-charcoal">${escapeHtml(c.author)}</span>
+                            <span class="text-xs text-charcoal/60">${escapeHtml(c.date)}</span>
+                        </div>
+                        <p class="text-charcoal/85 text-xs sm:text-sm">${escapeHtml(c.text)}</p>
+                    </div>
+                `).join('');
+
+                return `
+                    <article class="border-b border-borderwarm pb-8 last:border-b-0 last:pb-0">
+                        <header class="mb-3">
+                            <h2 class="font-serif text-2xl font-bold text-charcoal hover:text-forest transition-colors">
+                                ${escapeHtml(post.title)}
+                            </h2>
+                            <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slateaccent mt-1">
+                                <span>Posted on <strong class="font-medium">${escapeHtml(post.date)}</strong></span>
+                                <span>&bull;</span>
+                                <button onclick="filterByCategory('${escapeHtml(post.category)}')" class="hover:underline text-forest font-medium">
+                                    ${escapeHtml(post.category)}
+                                </button>
+                                <span>&bull;</span>
+                                <span>${post.comments.length} ${post.comments.length === 1 ? 'Comment' : 'Comments'}</span>
+                            </div>
+                        </header>
+
+                        <div class="text-sm sm:text-[15px] mt-4">
+                            ${paragraphs}
+                        </div>
+
+                        <!-- Comments Section -->
+                        <div class="mt-6 pt-4 border-t border-borderwarm/70">
+                            <h3 class="font-serif text-sm font-bold text-charcoal mb-3">
+                                Comments (${post.comments.length})
+                            </h3>
+                            <div class="space-y-2.5 mb-4" id="comments-list-${post.id}">
+                                ${commentsHtml || '<p class="text-xs italic text-charcoal/60">No comments yet.</p>'}
+                            </div>
+
+                            <!-- Leave a Reply Form -->
+                            <details class="bg-[#f9f7f2] border border-borderwarm rounded p-3 text-sm">
+                                <summary class="cursor-pointer font-serif font-semibold text-forest text-xs sm:text-sm hover:underline">
+                                    Leave a Reply
+                                </summary>
+                                <form onsubmit="addComment(event, '${post.id}')" class="mt-3 space-y-2.5">
+                                    <div>
+                                        <label class="block text-xs text-charcoal/80 mb-1" for="name-${post.id}">Name</label>
+                                        <input id="name-${post.id}" type="text" required placeholder="Your name"
+                                            class="w-full px-2.5 py-1.5 text-sm bg-white border border-borderwarm rounded focus:outline-none focus:border-forest">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs text-charcoal/80 mb-1" for="text-${post.id}">Comment</label>
+                                        <textarea id="text-${post.id}" rows="2" required placeholder="Write a note..."
+                                            class="w-full px-2.5 py-1.5 text-sm bg-white border border-borderwarm rounded focus:outline-none focus:border-forest"></textarea>
+                                    </div>
+                                    <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                                        <span class="text-[11px] text-charcoal/60 italic">Date stamped: Dec 20, 2014</span>
+                                        <button type="submit" class="px-3.5 py-1.5 bg-forest hover:bg-forest-dark text-parchment text-xs font-semibold rounded transition-colors">
+                                            Post Comment
+                                        </button>
+                                    </div>
+                                </form>
+                            </details>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        function addComment(event, postId) {
+            event.preventDefault();
+            const nameInput = document.getElementById(`name-${postId}`);
+            const textInput = document.getElementById(`text-${postId}`);
+            const post = blogPosts.find(p => p.id === postId);
+            if (!post) return;
+
+            post.comments.push({
+                author: nameInput.value.trim(),
+                date: 'Dec 20, 2014',
+                text: textInput.value.trim()
+            });
+
+            renderPosts();
+        }
+
+        function renderGearList() {
+            const listEl = document.getElementById('gear-checklist');
+            const progressEl = document.getElementById('gear-progress');
+            const packedCount = gearItems.filter(i => i.packed).length;
+            progressEl.textContent = `${packedCount} / ${gearItems.length} packed`;
+
+            listEl.innerHTML = gearItems.map((item, idx) => `
+                <li class="flex items-center gap-3 p-1.5 rounded hover:bg-[#eae4d6]/60 transition-colors">
+                    <input type="checkbox" id="gear-${idx}" ${item.packed ? 'checked' : ''}
+                        onchange="toggleGear(${idx})"
+                        class="w-4 h-4 accent-forest rounded cursor-pointer">
+                    <label for="gear-${idx}" class="cursor-pointer select-none ${item.packed ? 'line-through text-charcoal/55' : 'text-charcoal'}">
+                        ${escapeHtml(item.name)}
+                    </label>
+                </li>
+            `).join('');
+        }
+
+        function toggleGear(index) {
+            gearItems[index].packed = !gearItems[index].packed;
+            renderGearList();
+        }
+
+        function renderArchiveView() {
+            const container = document.getElementById('archive-list');
+            container.innerHTML = blogPosts.map(post => `
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 border-b border-borderwarm/70 pb-3">
+                    <div>
+                        <button onclick="filterByMonth('${post.month}')" class="font-serif text-lg font-bold text-slateaccent hover:text-forest hover:underline text-left">
+                            ${escapeHtml(post.title)}
+                        </button>
+                        <div class="text-xs text-charcoal/70 mt-0.5">Category: ${escapeHtml(post.category)}</div>
+                    </div>
+                    <span class="text-xs font-mono text-charcoal/75 bg-[#eae4d6] px-2 py-1 rounded self-start sm:self-center">
+                        ${escapeHtml(post.date)}
+                    </span>
+                </div>
+            `).join('');
+        }
+
+        function switchView(view) {
+            const views = ['home', 'about', 'gear', 'archive'];
+            views.forEach(v => {
+                document.getElementById(`view-${v}`).classList.toggle('hidden', v !== view);
+                const navBtn = document.getElementById(`nav-${v}`);
+                if (v === view) {
+                    navBtn.classList.add('nav-active');
+                    navBtn.classList.remove('text-charcoal/80');
+                } else {
+                    navBtn.classList.remove('nav-active');
+                    navBtn.classList.add('text-charcoal/80');
+                }
+            });
+
+            if (view !== 'home') {
+                document.getElementById('filter-banner').classList.add('hidden');
+            } else {
+                renderPosts();
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function filterByMonth(month) {
+            currentFilter = { type: 'month', value: month };
+            switchView('home');
+        }
+
+        function filterByCategory(category) {
+            currentFilter = { type: 'category', value: category };
+            switchView('home');
+        }
+
+        function clearFilter() {
+            currentFilter = null;
+            renderPosts();
+        }
+
+        // Initial render
+        renderPosts();
+        renderGearList();
+        renderArchiveView();
+    </script>
+</body>
+</html>
